@@ -111,14 +111,16 @@
 .flyer-retro .hero-subbanner {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  max-width: 100%;
   margin: 16px 0 0;
-  padding: 5px 12px;
+  padding: 6px 12px;
   background: var(--fr-slate);
   color: var(--fr-cream-ink);
   border: 1.5px solid var(--fr-cream-ink);
   border-radius: 6px;
-  font: 600 11.5px var(--font-label);
+  font: 600 11.5px/1.35 var(--font-label);
   letter-spacing: .14em;
   text-transform: uppercase;
   width: fit-content;
@@ -162,6 +164,7 @@
 /* BOTONES ESTILO BANDERÍN Y BARRAS REDONDEADAS DE IMPRENTA VINTAGE */
 .flyer-retro .retro-button {
   min-height: 52px;
+  max-width: 100%;
   padding: 12px 26px;
   display: inline-flex;
   align-items: center;
@@ -169,7 +172,8 @@
   gap: 10px;
   text-decoration: none;
   text-transform: uppercase;
-  font: 600 15px var(--font-label);
+  text-align: center;
+  font: 600 15px/1.25 var(--font-label);
   letter-spacing: .07em;
   border-radius: var(--retro-radius-badge);
   border: 2px solid var(--fr-ink);
@@ -422,35 +426,44 @@
     padding: 84px 18px 26px;
   }
   .flyer-retro .hero-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
+    gap: 24px;
+  }
+  .flyer-retro .hero-content > * {
+    min-width: 0;
   }
   .flyer-retro .hero-copy {
-    padding: 32px 0 8px;
+    padding: 24px 0 8px;
   }
   .flyer-retro .hero-copy h1 {
-    font-size: clamp(58px, 13vw, 96px);
+    font-size: clamp(38px, 10vw, 66px);
+    line-height: .96;
+  }
+  .flyer-retro .hero-copy h1 .h1-line {
+    white-space: normal;
   }
   .flyer-retro .hero-stamp {
     right: 2%;
     top: 14px;
   }
   .flyer-retro .hero-mascot-wrap {
-    min-height: 390px;
+    min-height: 360px;
+    transform: none;
   }
   .flyer-retro .mascot-frame {
-    width: min(310px, 72vw);
+    width: min(300px, 72vw);
   }
 }
 
 @media (max-width: 480px) {
   .flyer-retro .retro-hero {
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
   .flyer-retro .hero-topline {
     font-size: 11px;
-    letter-spacing: .1em;
+    letter-spacing: .08em;
   }
   .flyer-retro .hero-topline span:first-child {
     max-width: 75%;
@@ -459,35 +472,58 @@
     display: none;
   }
   .flyer-retro .hero-copy h1 {
-    font-size: clamp(54px, 15vw, 74px);
+    font-size: clamp(32px, 10.2vw, 48px);
+    line-height: .98;
+  }
+  .flyer-retro .hero-subbanner {
+    font-size: 10.5px;
+    letter-spacing: .09em;
+    padding: 6px 10px;
   }
   .flyer-retro .hero-intro {
-    font-size: 16px;
+    font-size: 15.5px;
   }
   .flyer-retro .hero-actions {
     align-items: stretch;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
   .flyer-retro .hero-actions .retro-button,
   .flyer-retro .hero-actions .retro-text-link {
     justify-content: center;
+    width: 100%;
+  }
+  .flyer-retro .retro-button {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .flyer-retro .retro-button.ribbon-style {
+    transform: none;
   }
   .flyer-retro .hero-phone {
-    margin-top: 26px;
+    margin-top: 22px;
   }
   .flyer-retro .hero-mascot-wrap {
-    min-height: 330px;
+    min-height: 300px;
+    padding: 12px 0;
   }
   .flyer-retro .mascot-frame {
-    width: min(260px, 70vw);
+    width: min(240px, 66vw);
   }
   .flyer-retro .mascot-ribbon {
-    bottom: 22px;
-    font-size: 17px;
+    left: 6px;
+    bottom: 12px;
+    padding: 8px 14px;
+    font-size: 16px;
   }
   .flyer-retro .mascot-side-note {
-    top: 30px;
+    right: 4px;
+    top: 16px;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+  .flyer-retro .mascot-side-note b {
+    font-size: 20px;
   }
   .flyer-retro .hero-footerline {
     font-size: 11px;

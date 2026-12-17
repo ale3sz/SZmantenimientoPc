@@ -257,27 +257,30 @@
 /* Responsive Servicios */
 @media (max-width: 860px) {
   .flyer-retro .retro-services {
-    padding: 80px 20px;
+    padding: 72px 18px;
   }
   .flyer-retro .services-heading {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
   .flyer-retro .services-stamp {
-    right: 4%;
-    top: 4px;
+    position: static;
+    justify-self: start;
+    margin-top: 2px;
+    transform: rotate(-2deg);
   }
 }
 
 @media (max-width: 480px) {
   .flyer-retro .retro-services {
-    padding: 68px 14px;
+    padding: 64px 14px;
+  }
+  .flyer-retro .section-title {
+    font-size: clamp(34px, 10vw, 48px);
   }
   .flyer-retro .services-stamp {
-    right: 0;
-    top: 0;
-    font-size: 14px;
-    padding: 8px 12px;
+    font-size: 13px;
+    padding: 6px 12px;
   }
   .flyer-retro .service-sheet {
     padding: 12px 12px 0;
@@ -289,10 +292,13 @@
     display: none;
   }
   .flyer-retro .retro-service {
-    grid-template-columns: 42px 1fr 40px;
+    grid-template-columns: 42px minmax(0, 1fr) 48px;
     gap: 12px;
     padding: 16px 4px;
     min-height: 0;
+  }
+  .flyer-retro .service-copy {
+    min-width: 0;
   }
   .flyer-retro .service-number {
     display: none;
